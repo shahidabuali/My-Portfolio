@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}r.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
+<title>THREAD CO.: Multi-Page E-Commerce Store | Shahida</title>
+<meta name="description" content="Case study: a 9-page e-commerce store with cart, checkout, wishlist, user dashboard, blog and two-factor sign-in, built with vanilla JavaScript.">
+<link rel="canonical" href="https://shahidas-portfolio.vercel.app/projects/thread-co.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Shahida Bu Ali">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shahida Bu Ali"><meta property="og:title" content="THREAD CO.: Multi-Page E-Commerce Store | Shahida"><meta property="og:description" content="Case study: a 9-page e-commerce store with cart, checkout, wishlist, user dashboard, blog and two-factor sign-in, built with vanilla JavaScript."><meta property="og:url" content="https://shahidas-portfolio.vercel.app/projects/thread-co.html"><meta property="og:image" content="https://shahidas-portfolio.vercel.app/images/thread-co.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="THREAD CO.: Multi-Page E-Commerce Store | Shahida"><meta name="twitter:description" content="Case study: a 9-page e-commerce store with cart, checkout, wishlist, user dashboard, blog and two-factor sign-in, built with vanilla JavaScript."><meta name="twitter:image" content="https://shahidas-portfolio.vercel.app/images/thread-co.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shahidas-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shahidas-portfolio.vercel.app/#projects"},{"@type":"ListItem","position":3,"name":"THREAD CO.","item":"https://shahidas-portfolio.vercel.app/projects/thread-co.html"}]},{"@type":"SoftwareSourceCode","name":"THREAD CO.","description":"An online store where a customer can browse, fill a cart, check out and sign in with a verified code so every account stays protected.","codeRepository":"https://github.com/shahidabuali/Thread-co-E-COMMERCE-","programmingLanguage":["HTML","CSS","JavaScript"],"url":"https://shahidas-portfolio.vercel.app/projects/thread-co.html","image":"https://shahidas-portfolio.vercel.app/images/thread-co.webp","author":{"@type":"Person","name":"Shahida Bu Ali","url":"https://shahidas-portfolio.vercel.app/"}}]}</script>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/bricolage-grotesque.woff2) format('woff2')}
+:root{--bg:#eee2c9;--ink:#12302b;--mute:#4a5f55;--accent:#1c6f60;--card:#f6ecd6;--line:#12302b33}
+:root[data-theme="dark"]{--bg:#0e1b19;--ink:#f3ebdd;--mute:#a9c0b9;--accent:#7fd1bd;--card:#16302b;--line:#f3ebdd33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{max-width:780px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lg{width:48px;height:48px;display:block}
+.tgl{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.tgl svg{width:22px;height:22px}:root[data-theme="dark"] .tgl svg{transform:scaleX(-1)}
+.crumbs{font-size:15px;color:var(--mute);margin:28px 0 0}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:12px 0 8px}
+h2{font-size:1.5rem;font-weight:800;margin:36px 0 8px}p,ul{margin:0 0 14px}ul{padding-left:22px}
+.lead{font-size:1.25rem;color:var(--mute)}.m{color:var(--mute)}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.bio{border-top:1px solid var(--line);margin-top:40px;padding-top:20px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:130px 1fr;gap:8px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:20px 0}
+.facts dt{font-weight:800}.facts dd{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px;padding:0;list-style:none}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+</style></head><body>
+<header><div class="w bar"><a href="/" aria-label="Shahida Bu Ali, home"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 14v20L24 45 4 34V14z" fill="var(--ink)"/><path d="M24 3 44 14 24 25 4 14z" fill="var(--accent)"/><text x="24" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="var(--bg)">SB</text></svg></a><button class="tgl" id="theme" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button></div></header>
+<main class="w">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / THREAD CO.</p>
+<h1>THREAD CO.</h1>
+<p class="lead">An online store where a customer can browse, fill a cart, check out and sign in with a verified code so every account stays protected.</p>
+<dl class="facts"><dt>Role</dt><dd>Solo project: design, front end and backend</dd><dt>Type</dt><dd>E-commerce store</dd><dt>Stack</dt><dd>HTML, CSS, vanilla JavaScript, EmailJS</dd><dt>Size</dt><dd>About 9 pages and 6,600 lines of code</dd><dt>Status</dt><dd>Demo store with sample products</dd></dl>
+<ul class="toc" aria-label="On this page"><li><a href="#brief">The brief</a></li><li><a href="#built">What I built</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#shows">What it shows</a></li><li><a href="#links">Live demo and code</a></li></ul>
+<figure><img src="../images/thread-co.webp" alt="Screenshot of the THREAD CO. online store home page" width="1280" height="603" fetchpriority="high"></figure>
+<h2 id="brief">The brief</h2>
+<p>A store should make buying feel effortless and safe. The brief I set myself was an online store where a customer can browse, fill a cart, check out and sign in with a verified code so every account stays protected.</p>
+<h2 id="built">What I built</h2>
+<ul><li>Shop and product pages.</li><li>A working cart and checkout.</li><li>A wishlist and a user dashboard.</li><li>A blog and an admin page.</li><li>Two-factor authentication through EmailJS.</li></ul>
+<h2 id="how">How it works</h2>
+<p><b>Pages.</b> The store has about 9 pages: shop, product pages, cart, checkout, wishlist, user dashboard, blog and an admin page.</p><p><b>Sign-in.</b> Two-factor authentication is added through EmailJS, so a code sent to the customer confirms the sign-in.</p><p><b>No framework.</b> Each page is HTML, CSS and plain JavaScript.</p>
+<h2 id="decisions">Design decisions</h2>
+<ul><li>The shopping flow is complete from browsing to checkout, so a visitor can try the whole journey.</li><li>It is a demo, so the products and numbers on its pages are sample content.</li></ul>
+<h2 id="shows">What it shows</h2>
+<ul><li>A complete shopping flow</li><li>Account protection with two-factor sign-in</li><li>Building a multi-page site without a framework</li></ul>
+<h2 id="links">Live demo and code</h2>
+<p>Demo store with sample products.</p>
+<div class="btns"><a class="btn p" href="https://thread-co-e-commerce-rose.vercel.app/" target="_blank" rel="noopener">Open live demo</a><a class="btn" href="https://github.com/shahidabuali/Thread-co-E-COMMERCE-" target="_blank" rel="noopener">View code on GitHub</a></div>
+<div class="pn"><span>Previous: <a href="/projects/rishtaelite.html">RishtaElite</a></span><span>Next: <a href="/projects/ai-image-captioner.html">AI Image Captioner</a></span></div>
+<aside class="bio"><h2>About the author</h2><p>I am Shahida Bu Ali, a frontend and full-stack developer in Lahore, Pakistan. I design in Figma and build complete web apps with HTML, CSS, JavaScript, TypeScript, React, Node.js and Supabase. I am studying Computer Science at Lahore College for Women University and open to full-time remote roles and freelance projects. <a href="/">See my portfolio</a>.</p></aside>
+</main>
+<footer><div class="w"><a href="/">Home</a> &nbsp;&nbsp; <a href="/#projects">Projects</a> &nbsp;&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;&nbsp; <a href="/terms.html">Terms and Conditions</a><p style="margin-top:14px">&copy; 2026 Shahida Bu Ali. Lahore, Pakistan.</p></div></footer>
+<script>document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}};</script>
+<script>
+/* First-party visit counter. Counts the page, the referring site and the device type, with a random per-visit ID that disappears when the tab closes. No cookies and no IP address stored. Skipped for Do Not Track, local files and the owner's own browser. */
+(function(){try{
+if(location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname))return;
+if(navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+if(localStorage.getItem('noTrack')==='1')return;
+var sid=sessionStorage.getItem('sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('sid',sid)}
+var ref='';try{var u=new URL(document.referrer);if(u.hostname&&u.hostname!==location.hostname)ref=u.hostname.replace(/^www\./,'')}catch(e){}
+fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({path:location.pathname,ref:ref,sid:sid,w:innerWidth})}).catch(function(){});
+}catch(e){}})();
+</script>
+</body></html>

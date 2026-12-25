@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Messages — Private</title>
+  <title>Messages | Private</title>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet"/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
   <link rel="icon" href="/favicon.ico" sizes="48x48"/>
@@ -56,9 +56,22 @@
     .badge{font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:.15rem .6rem;border-radius:999px;background:var(--hi);color:#12302b;margin-left:.5rem}
     .topic{display:inline-block;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;margin-top:.35rem;color:var(--ink)}
     .empty{text-align:center;color:var(--mute);padding:2.5rem 1rem}
-    .lnk{background:none;border:0;color:var(--accent);font-weight:600;text-decoration:underline;cursor:pointer;padding:.5rem 0;min-height:44px;margin-top:.4rem}
-    .ok{color:var(--accent);font-weight:600;font-size:.92rem;margin-top:.9rem;min-height:1.2em}
+    .lnk{background:none;border:0;color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer;padding:.5rem 0;min-height:44px;margin-top:.4rem}
+    .lnk:hover,.lnk:focus-visible{text-decoration:underline}
+    .lnk:disabled{color:var(--mute);cursor:default;text-decoration:none}
+    .ok{color:var(--ink);font-weight:600;font-size:.92rem;margin-top:.9rem}
+    .ok:not(:empty){background:var(--bg);border:1.5px solid var(--accent);border-radius:8px;padding:.65rem .85rem}
     .tm{font-weight:800;font-variant-numeric:tabular-nums}
+    .tabs.top{margin-bottom:1.2rem}
+    .vh{font-size:1.1rem;font-weight:800;margin:1.6rem 0 .6rem}
+    .chart{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1.5px solid var(--ink);padding-bottom:0}
+    .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.7rem;color:var(--mute)}
+    .chart .bar2{width:100%;background:var(--accent);min-height:2px;border-radius:3px 3px 0 0}
+    .chart .n{margin-bottom:3px;font-weight:700;color:var(--ink)}
+    .days{display:flex;gap:6px;margin-top:4px}.days span{flex:1;text-align:center;font-size:.68rem;color:var(--mute)}
+    .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem 2.4rem}
+    .vl{list-style:none;margin:0;padding:0}.vl li{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.5rem 0;font-size:.95rem}.vl li span:first-child{word-break:break-all}
+    .vnote{color:var(--mute);font-size:.88rem;margin-top:1.6rem}
     .tgl{position:fixed;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
     .tgl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .i-sun{display:none}:root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
@@ -112,7 +125,7 @@
 <div id="app-view" class="hidden">
   <header>
     <div class="hd"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 14v20L24 45 4 34V14z" fill="var(--ink)"/><path d="M24 3 44 14 24 25 4 14z" fill="var(--accent)"/><text x="24" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="var(--bg)">SB</text></svg><div>
-      <h1>Contact Messages</h1>
+      <h1 id="h-title">Messages</h1>
       <div class="who" id="who"></div>
     </div></div>
     <div class="bar">
@@ -121,15 +134,33 @@
     </div>
   </header>
   <main>
-    <div class="stats">
-      <div class="stat"><b id="n-total">0</b>Total</div>
-      <div class="stat"><b id="n-unread">0</b>Unread</div>
+    <div class="tabs top" role="group" aria-label="Section">
+      <button class="tab" id="top-msgs" type="button" aria-pressed="true">Messages</button>
+      <button class="tab" id="top-vis" type="button" aria-pressed="false">Visitors</button>
     </div>
-    <div class="tabs" role="group" aria-label="Filter">
-      <button class="tab" id="tab-all" type="button" aria-pressed="true">All</button>
-      <button class="tab" id="tab-unread" type="button" aria-pressed="false">Unread</button>
+    <div id="msg-panel">
+      <div class="stats">
+        <div class="stat"><b id="n-total">0</b>Total</div>
+        <div class="stat"><b id="n-unread">0</b>Unread</div>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter">
+        <button class="tab" id="tab-all" type="button" aria-pressed="true">All</button>
+        <button class="tab" id="tab-unread" type="button" aria-pressed="false">Unread</button>
+      </div>
+      <div id="list" aria-live="polite"></div>
     </div>
-    <div id="list" aria-live="polite"></div>
+    <div id="vis-panel" class="hidden">
+      <div class="stats" id="vstats"></div>
+      <h2 class="vh">Page views, last 14 days</h2>
+      <div id="vchart" class="chart" role="img" aria-label="Page views per day for the last 14 days"></div>
+      <div class="vgrid">
+        <div><h2 class="vh">Top pages</h2><ol id="vpages" class="vl"></ol></div>
+        <div><h2 class="vh">Where visitors came from</h2><ol id="vrefs" class="vl"></ol></div>
+        <div><h2 class="vh">Countries</h2><ol id="vcountries" class="vl"></ol></div>
+        <div><h2 class="vh">Devices</h2><ol id="vdevices" class="vl"></ol></div>
+      </div>
+      <p class="vnote" id="vnote" role="status"></p>
+    </div>
   </main>
 </div>
 
@@ -160,7 +191,7 @@ function show(loggedIn, email){
   $('reset-view').classList.add('hidden');
   $('login-view').classList.toggle('hidden', loggedIn);
   $('app-view').classList.toggle('hidden', !loggedIn);
-  if(loggedIn) $('who').textContent = 'Signed in as ' + (email || '');
+  if(loggedIn){ $('who').textContent = 'Signed in as ' + (email || ''); try{ localStorage.setItem('noTrack','1'); }catch(e){} }
 }
 
 $('login-form').addEventListener('submit', async e => {
@@ -179,7 +210,7 @@ $('logout-btn').addEventListener('click', async () => {
   await sb.auth.signOut();
   msgs = []; render(); show(false);
 });
-$('refresh-btn').addEventListener('click', load);
+$('refresh-btn').addEventListener('click', () => { if(view === 'vis') loadViews(); else load(); });
 $('tab-all').addEventListener('click', () => setFilter('all'));
 $('tab-unread').addEventListener('click', () => setFilter('unread'));
 
@@ -209,7 +240,7 @@ function render(){
     <article class="msg ${m.is_read ? '' : 'unread'}">
       <div class="msg-top">
         <div><span class="msg-name">${esc(m.name)}</span>${m.is_read ? '' : '<span class="badge">NEW</span>'}
-          <div class="msg-meta"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></div>${m.project_type && m.project_type !== '—' ? '<span class="topic">' + esc(m.project_type) + '</span>' : ''}</div>
+          <div class="msg-meta"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></div>${m.project_type && m.project_type.trim().length > 1 ? '<span class="topic">' + esc(m.project_type) + '</span>' : ''}</div>
         <div class="msg-meta">${esc(fmt(m.created_at))}</div>
       </div>
       <div class="msg-body">${esc(m.message)}</div>
@@ -238,12 +269,15 @@ $('list').addEventListener('click', async e => {
 
 /* ---- Forgot password: email code (valid 5 minutes), then set a new password ---- */
 let rsEmail = '', rsExpires = 0, rsTimer = null, rsResendAt = 0;
+function rsMask(e){ const i = e.indexOf('@'); return i > 1 ? e[0] + '***' + e.slice(i) : e; }
 function rsMsg(err, ok){ $('rs-err').textContent = err || ''; $('rs-ok').textContent = ok || ''; }
 function rsTick(){
   const left = Math.max(0, rsExpires - Date.now());
   const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
   $('tm').textContent = m + ':' + String(s).padStart(2, '0');
-  $('resend').disabled = Date.now() < rsResendAt;
+  const wait = Math.max(0, Math.ceil((rsResendAt - Date.now()) / 1000));
+  $('resend').disabled = wait > 0;
+  $('resend').textContent = wait > 0 ? 'Send a new code in ' + wait + 's' : 'Send a new code';
   if(left <= 0){ clearInterval(rsTimer); rsTimer = null; rsMsg('This code has expired. Send a new code.'); $('resend').disabled = false; }
 }
 function rsStart(){
@@ -273,11 +307,11 @@ $('rs1').addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Send code';
   if(!ok) return;
   $('rs1').classList.add('hidden'); $('rs2').classList.remove('hidden');
-  rsStart(); rsMsg('', 'If this email belongs to the admin account, a code is on its way.'); $('rc').focus();
+  rsStart(); rsMsg('', 'Code request sent to ' + rsMask(rsEmail) + '. If that is the admin email, a 6-digit code arrives within a minute. Check your spam folder too.'); $('rc').focus();
 });
 $('resend').addEventListener('click', async () => {
   rsMsg('', ''); $('resend').disabled = true;
-  if(await rsSend()){ rsStart(); rsMsg('', 'A new code was sent. The old one no longer works.'); }
+  if(await rsSend()){ rsStart(); rsMsg('', 'New code requested for ' + rsMask(rsEmail) + '. The old code no longer works.'); } else { rsTick(); }
 });
 $('rs2').addEventListener('submit', async e => {
   e.preventDefault(); rsMsg('', '');
@@ -295,6 +329,63 @@ $('rs2').addEventListener('submit', async e => {
   rsReset(); $('reset-view').classList.add('hidden'); $('login-view').classList.remove('hidden');
   $('login-ok').textContent = 'Password changed. Sign in with your new password.';
 });
+
+/* ---- Visitors: counts from the page_views table ---- */
+let view = 'msgs', viewsLoaded = false;
+function setView(v){
+  view = v;
+  $('top-msgs').setAttribute('aria-pressed', v === 'msgs'); $('top-vis').setAttribute('aria-pressed', v === 'vis');
+  $('msg-panel').classList.toggle('hidden', v !== 'msgs'); $('vis-panel').classList.toggle('hidden', v !== 'vis');
+  $('h-title').textContent = v === 'vis' ? 'Visitors' : 'Messages';
+  if(v === 'vis' && !viewsLoaded) loadViews();
+}
+$('top-msgs').addEventListener('click', () => setView('msgs'));
+$('top-vis').addEventListener('click', () => setView('vis'));
+const dayKey = d => new Date(d).toLocaleDateString('en-CA');
+async function loadViews(){
+  $('vnote').textContent = 'Loading visitor counts…';
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  let rows = [], from = 0;
+  for(let i = 0; i < 10; i++){
+    const { data, error } = await sb.from('page_views').select('created_at,path,referrer,device,country,sid').gte('created_at', since).order('created_at', { ascending: false }).range(from, from + 999);
+    if(error){
+      $('vnote').textContent = /page_views|relation|does not exist|schema cache/i.test(error.message) ? 'The page_views table does not exist yet. Run the page_views part of supabase-setup.sql in the Supabase SQL Editor.' : 'Could not load visitor counts: ' + error.message;
+      return;
+    }
+    rows = rows.concat(data || []);
+    if(!data || data.length < 1000) break;
+    from += 1000;
+  }
+  viewsLoaded = true;
+  renderViews(rows);
+}
+function visitsOf(list){ const ids = new Set(); let anon = 0; list.forEach(r => { if(r.sid) ids.add(r.sid); else anon++; }); return ids.size + anon; }
+function listHtml(map, total){
+  const items = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if(!items.length) return '<li><span>Nothing yet</span><span></span></li>';
+  return items.map(([k, v]) => '<li><span>' + esc(k) + '</span><span>' + v + (total ? ' (' + Math.round(v / total * 100) + '%)' : '') + '</span></li>').join('');
+}
+function renderViews(rows){
+  const today = dayKey(Date.now()), todayRows = rows.filter(r => dayKey(r.created_at) === today);
+  $('vstats').innerHTML = [['Page views today', todayRows.length], ['Visits today', visitsOf(todayRows)], ['Page views, 30 days', rows.length], ['Visits, 30 days', visitsOf(rows)]].map(([l, n]) => '<div class="stat"><b>' + n + '</b>' + l + '</div>').join('');
+  const days = [], counts = {};
+  for(let i = 13; i >= 0; i--){ const k = dayKey(Date.now() - i * 864e5); days.push(k); counts[k] = 0; }
+  rows.forEach(r => { const k = dayKey(r.created_at); if(k in counts) counts[k]++; });
+  const max = Math.max(1, ...days.map(k => counts[k]));
+  $('vchart').innerHTML = days.map(k => '<div class="col" title="' + k + ': ' + counts[k] + ' views"><span class="n">' + (counts[k] || '') + '</span><div class="bar2" style="height:' + Math.round(counts[k] / max * 100) + '%"></div></div>').join('');
+  const lab = document.getElementById('vdays') || (() => { const d = document.createElement('div'); d.id = 'vdays'; d.className = 'days'; $('vchart').after(d); return d; })();
+  lab.innerHTML = days.map(k => '<span>' + new Date(k + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' }) + '</span>').join('');
+  const pages = {}, refs = {}, countries = {}, devices = {};
+  const names = (typeof Intl !== 'undefined' && Intl.DisplayNames) ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+  rows.forEach(r => {
+    const p = r.path === '/' ? 'Home page' : r.path; pages[p] = (pages[p] || 0) + 1;
+    const f = r.referrer || 'Direct or unknown'; refs[f] = (refs[f] || 0) + 1;
+    let c = 'Unknown'; if(r.country){ try{ c = names ? names.of(r.country) : r.country; }catch(e){ c = r.country; } } countries[c] = (countries[c] || 0) + 1;
+    const d = r.device === 'mobile' ? 'Phone' : r.device === 'desktop' ? 'Computer' : 'Unknown'; devices[d] = (devices[d] || 0) + 1;
+  });
+  $('vpages').innerHTML = listHtml(pages); $('vrefs').innerHTML = listHtml(refs); $('vcountries').innerHTML = listHtml(countries); $('vdevices').innerHTML = listHtml(devices, rows.length);
+  $('vnote').textContent = rows.length ? 'A visit is one browser tab session. Your own visits from this browser, bots and visitors who send Do Not Track are not counted.' : 'No visits recorded yet. Counting starts once the updated site is live and the page_views table exists.';
+}
 
 (async () => {
   const { data } = await sb.auth.getSession();
