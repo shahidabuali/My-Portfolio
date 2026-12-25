@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}r.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
+<title>AI Image Captioner: React and Gemini API | Shahida</title>
+<meta name="description" content="Case study: a React (Vite) app that sends an uploaded image to the Gemini API and returns a plain description, alt text or a caption.">
+<link rel="canonical" href="https://shahidas-portfolio.vercel.app/projects/ai-image-captioner.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Shahida Bu Ali">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shahida Bu Ali"><meta property="og:title" content="AI Image Captioner: React and Gemini API | Shahida"><meta property="og:description" content="Case study: a React (Vite) app that sends an uploaded image to the Gemini API and returns a plain description, alt text or a caption."><meta property="og:url" content="https://shahidas-portfolio.vercel.app/projects/ai-image-captioner.html"><meta property="og:image" content="https://shahidas-portfolio.vercel.app/images/ai-captioner.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Image Captioner: React and Gemini API | Shahida"><meta name="twitter:description" content="Case study: a React (Vite) app that sends an uploaded image to the Gemini API and returns a plain description, alt text or a caption."><meta name="twitter:image" content="https://shahidas-portfolio.vercel.app/images/ai-captioner.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shahidas-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shahidas-portfolio.vercel.app/#projects"},{"@type":"ListItem","position":3,"name":"AI Image Captioner","item":"https://shahidas-portfolio.vercel.app/projects/ai-image-captioner.html"}]},{"@type":"SoftwareSourceCode","name":"AI Image Captioner","description":"Turn any image into text without writing it by hand. Upload an image and get a description, alt text or a caption.","codeRepository":"https://github.com/shahidabuali/Ai-Image-TO-Captions","programmingLanguage":["JavaScript","React"],"url":"https://shahidas-portfolio.vercel.app/projects/ai-image-captioner.html","image":"https://shahidas-portfolio.vercel.app/images/ai-captioner.webp","author":{"@type":"Person","name":"Shahida Bu Ali","url":"https://shahidas-portfolio.vercel.app/"}}]}</script>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/bricolage-grotesque.woff2) format('woff2')}
+:root{--bg:#eee2c9;--ink:#12302b;--mute:#4a5f55;--accent:#1c6f60;--card:#f6ecd6;--line:#12302b33}
+:root[data-theme="dark"]{--bg:#0e1b19;--ink:#f3ebdd;--mute:#a9c0b9;--accent:#7fd1bd;--card:#16302b;--line:#f3ebdd33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{max-width:780px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lg{width:48px;height:48px;display:block}
+.tgl{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.tgl svg{width:22px;height:22px}:root[data-theme="dark"] .tgl svg{transform:scaleX(-1)}
+.crumbs{font-size:15px;color:var(--mute);margin:28px 0 0}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:12px 0 8px}
+h2{font-size:1.5rem;font-weight:800;margin:36px 0 8px}p,ul{margin:0 0 14px}ul{padding-left:22px}
+.lead{font-size:1.25rem;color:var(--mute)}.m{color:var(--mute)}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.bio{border-top:1px solid var(--line);margin-top:40px;padding-top:20px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:130px 1fr;gap:8px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:20px 0}
+.facts dt{font-weight:800}.facts dd{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px;padding:0;list-style:none}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+</style></head><body>
+<header><div class="w bar"><a href="/" aria-label="Shahida Bu Ali, home"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 14v20L24 45 4 34V14z" fill="var(--ink)"/><path d="M24 3 44 14 24 25 4 14z" fill="var(--accent)"/><text x="24" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="var(--bg)">SB</text></svg></a><button class="tgl" id="theme" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button></div></header>
+<main class="w">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / AI Image Captioner</p>
+<h1>AI Image Captioner</h1>
+<p class="lead">Turn any image into text without writing it by hand. Upload an image and get a description, alt text or a caption.</p>
+<dl class="facts"><dt>Role</dt><dd>Solo project: front end and API integration</dd><dt>Type</dt><dd>Small web tool</dd><dt>Stack</dt><dd>React, Vite, JavaScript, Gemini API</dd><dt>Size</dt><dd>A single-screen app</dd><dt>Status</dt><dd>Small tool built to practice using a third-party AI API</dd></dl>
+<ul class="toc" aria-label="On this page"><li><a href="#brief">The brief</a></li><li><a href="#built">What I built</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#shows">What it shows</a></li><li><a href="#links">Live demo and code</a></li></ul>
+<figure><img src="../images/ai-captioner.webp" alt="Screenshot of the AI Image Captioner app showing an uploaded image and a generated caption" width="1280" height="565" fetchpriority="high"></figure>
+<h2 id="brief">The brief</h2>
+<p>Writing captions and alt text by hand is slow. The brief I set myself was a tool that turns any image into usable text without typing it.</p>
+<h2 id="built">What I built</h2>
+<ul><li>An upload screen for an image.</li><li>A request to the Gemini API with the uploaded image.</li><li>Three output styles: a plain description, alt text or a caption.</li></ul>
+<h2 id="how">How it works</h2>
+<p><b>Flow.</b> You upload an image. The React front end sends it to the Gemini API, and the result is shown on the same screen in the style you picked.</p><p><b>Three styles.</b> A plain description suits general use, alt text helps make a page accessible, and a caption suits a post.</p>
+<h2 id="decisions">Design decisions</h2>
+<ul><li>One screen and three buttons, so the tool is clear in a few seconds.</li></ul>
+<h2 id="shows">What it shows</h2>
+<ul><li>Calling an external API from a React app</li><li>Handling an upload and showing the result</li><li>Building with React and Vite</li></ul>
+<h2 id="links">Live demo and code</h2>
+<p>Small tool built to practice using a third-party AI API.</p>
+<div class="btns"><a class="btn p" href="https://image-captioner-pi.vercel.app/" target="_blank" rel="noopener">Open live demo</a><a class="btn" href="https://github.com/shahidabuali/Ai-Image-TO-Captions" target="_blank" rel="noopener">View code on GitHub</a></div>
+<div class="pn"><span>Previous: <a href="/projects/thread-co.html">THREAD CO.</a></span><span>Next: <a href="/projects/rishtaelite.html">RishtaElite</a></span></div>
+<aside class="bio"><h2>About the author</h2><p>I am Shahida Bu Ali, a frontend and full-stack developer in Lahore, Pakistan. I design in Figma and build complete web apps with HTML, CSS, JavaScript, TypeScript, React, Node.js and Supabase. I am studying Computer Science at Lahore College for Women University and open to full-time remote roles and freelance projects. <a href="/">See my portfolio</a>.</p></aside>
+</main>
+<footer><div class="w"><a href="/">Home</a> &nbsp;&nbsp; <a href="/#projects">Projects</a> &nbsp;&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;&nbsp; <a href="/terms.html">Terms and Conditions</a><p style="margin-top:14px">&copy; 2026 Shahida Bu Ali. Lahore, Pakistan.</p></div></footer>
+<script>document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}};</script>
+<script>
+/* First-party visit counter. Counts the page, the referring site and the device type, with a random per-visit ID that disappears when the tab closes. No cookies and no IP address stored. Skipped for Do Not Track, local files and the owner's own browser. */
+(function(){try{
+if(location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname))return;
+if(navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+if(localStorage.getItem('noTrack')==='1')return;
+var sid=sessionStorage.getItem('sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('sid',sid)}
+var ref='';try{var u=new URL(document.referrer);if(u.hostname&&u.hostname!==location.hostname)ref=u.hostname.replace(/^www\./,'')}catch(e){}
+fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({path:location.pathname,ref:ref,sid:sid,w:innerWidth})}).catch(function(){});
+}catch(e){}})();
+</script>
+</body></html>

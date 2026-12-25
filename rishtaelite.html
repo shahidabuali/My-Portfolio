@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}r.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
+<title>RishtaElite: Bilingual Matrimonial Web App | Shahida</title>
+<meta name="description" content="Case study: a bilingual English and Urdu matrimonial web app with two-factor login, real-time messaging and an admin panel, built on Supabase.">
+<link rel="canonical" href="https://shahidas-portfolio.vercel.app/projects/rishtaelite.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Shahida Bu Ali">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shahida Bu Ali"><meta property="og:title" content="RishtaElite: Bilingual Matrimonial Web App | Shahida"><meta property="og:description" content="Case study: a bilingual English and Urdu matrimonial web app with two-factor login, real-time messaging and an admin panel, built on Supabase."><meta property="og:url" content="https://shahidas-portfolio.vercel.app/projects/rishtaelite.html"><meta property="og:image" content="https://shahidas-portfolio.vercel.app/images/rishtaelite.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RishtaElite: Bilingual Matrimonial Web App | Shahida"><meta name="twitter:description" content="Case study: a bilingual English and Urdu matrimonial web app with two-factor login, real-time messaging and an admin panel, built on Supabase."><meta name="twitter:image" content="https://shahidas-portfolio.vercel.app/images/rishtaelite.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shahidas-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shahidas-portfolio.vercel.app/#projects"},{"@type":"ListItem","position":3,"name":"RishtaElite","item":"https://shahidas-portfolio.vercel.app/projects/rishtaelite.html"}]},{"@type":"SoftwareSourceCode","name":"RishtaElite","description":"A bilingual matrimonial platform for the Pakistani market. It works in English and Urdu, keeps accounts secure and lets people talk in real time.","codeRepository":"https://github.com/shahidabuali/RishtaElite","programmingLanguage":["HTML","CSS","JavaScript"],"url":"https://shahidas-portfolio.vercel.app/projects/rishtaelite.html","image":"https://shahidas-portfolio.vercel.app/images/rishtaelite.webp","author":{"@type":"Person","name":"Shahida Bu Ali","url":"https://shahidas-portfolio.vercel.app/"}}]}</script>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/bricolage-grotesque.woff2) format('woff2')}
+:root{--bg:#eee2c9;--ink:#12302b;--mute:#4a5f55;--accent:#1c6f60;--card:#f6ecd6;--line:#12302b33}
+:root[data-theme="dark"]{--bg:#0e1b19;--ink:#f3ebdd;--mute:#a9c0b9;--accent:#7fd1bd;--card:#16302b;--line:#f3ebdd33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{max-width:780px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lg{width:48px;height:48px;display:block}
+.tgl{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.tgl svg{width:22px;height:22px}:root[data-theme="dark"] .tgl svg{transform:scaleX(-1)}
+.crumbs{font-size:15px;color:var(--mute);margin:28px 0 0}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:12px 0 8px}
+h2{font-size:1.5rem;font-weight:800;margin:36px 0 8px}p,ul{margin:0 0 14px}ul{padding-left:22px}
+.lead{font-size:1.25rem;color:var(--mute)}.m{color:var(--mute)}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.bio{border-top:1px solid var(--line);margin-top:40px;padding-top:20px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:130px 1fr;gap:8px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:20px 0}
+.facts dt{font-weight:800}.facts dd{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px;padding:0;list-style:none}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+</style></head><body>
+<header><div class="w bar"><a href="/" aria-label="Shahida Bu Ali, home"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 14v20L24 45 4 34V14z" fill="var(--ink)"/><path d="M24 3 44 14 24 25 4 14z" fill="var(--accent)"/><text x="24" y="37" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="var(--bg)">SB</text></svg></a><button class="tgl" id="theme" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button></div></header>
+<main class="w">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / RishtaElite</p>
+<h1>RishtaElite</h1>
+<p class="lead">A bilingual matrimonial platform for the Pakistani market. It works in English and Urdu, keeps accounts secure and lets people talk in real time.</p>
+<dl class="facts"><dt>Role</dt><dd>Solo project: design, front end and backend</dd><dt>Type</dt><dd>Bilingual web app, English and Urdu</dd><dt>Stack</dt><dd>HTML, CSS, vanilla JavaScript, Supabase, EmailJS</dd><dt>Size</dt><dd>About 9 pages and 6,900 lines of code</dd><dt>Status</dt><dd>Portfolio project that runs with sample data</dd></dl>
+<ul class="toc" aria-label="On this page"><li><a href="#brief">The brief</a></li><li><a href="#built">What I built</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#shows">What it shows</a></li><li><a href="#links">Live demo and code</a></li></ul>
+<figure><img src="../images/rishtaelite.webp" alt="Screenshot of the RishtaElite home page with its English and Urdu language toggle" width="1280" height="599" fetchpriority="high"></figure>
+<h2 id="brief">The brief</h2>
+<p>The brief I set myself was a matrimonial platform for the Pakistani market that works in English and Urdu, keeps accounts secure and lets people talk in real time.</p><p>The product copy is built around verified profiles and family involvement instead of swiping.</p>
+<h2 id="built">What I built</h2>
+<ul><li>Registration, login and custom two-factor authentication.</li><li>Real-time messaging with connection requests, read receipts, typing indicators, emoji reactions and voice messages.</li><li>An English and Urdu toggle across all public pages and a light and dark theme.</li><li>A WebGL animated hero on the home page.</li><li>An admin panel, and restricted access to sensitive profile data.</li></ul>
+<h2 id="how">How it works</h2>
+<p><b>Accounts and two-factor login.</b> Supabase Auth handles registration and login. A custom two-factor step sits on top: a one-time code is sent with EmailJS and checked against a hashed copy on the server, so the plain code is not stored. A custom password reset works the same way. These steps run in 4 Supabase Edge Functions.</p><p><b>Data.</b> The app uses 5 core tables and 2 Storage buckets for uploaded files.</p><p><b>Privacy.</b> A public-profile view exposes only the fields meant to be public. Admin actions pass a security-definer admin check in the database.</p><p><b>Messaging.</b> Messaging runs on Supabase Realtime, so messages, read receipts and typing indicators arrive live.</p>
+<h2 id="decisions">Design decisions</h2>
+<ul><li>The English and Urdu toggle and the light and dark theme cover every public page, not only the home page.</li><li>No framework: every page is HTML, CSS and plain JavaScript, with Supabase as the backend.</li></ul>
+<h2 id="shows">What it shows</h2>
+<ul><li>Authentication flows and two-factor login</li><li>Real-time features</li><li>Database access rules</li><li>A bilingual interface</li></ul>
+<h2 id="links">Live demo and code</h2>
+<p>Portfolio project that runs with sample data.</p>
+<div class="btns"><a class="btn p" href="https://rishta-elite.vercel.app/" target="_blank" rel="noopener">Open live demo</a><a class="btn" href="https://github.com/shahidabuali/RishtaElite" target="_blank" rel="noopener">View code on GitHub</a></div>
+<div class="pn"><span>Previous: <a href="/projects/ai-image-captioner.html">AI Image Captioner</a></span><span>Next: <a href="/projects/thread-co.html">THREAD CO.</a></span></div>
+<aside class="bio"><h2>About the author</h2><p>I am Shahida Bu Ali, a frontend and full-stack developer in Lahore, Pakistan. I design in Figma and build complete web apps with HTML, CSS, JavaScript, TypeScript, React, Node.js and Supabase. I am studying Computer Science at Lahore College for Women University and open to full-time remote roles and freelance projects. <a href="/">See my portfolio</a>.</p></aside>
+</main>
+<footer><div class="w"><a href="/">Home</a> &nbsp;&nbsp; <a href="/#projects">Projects</a> &nbsp;&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;&nbsp; <a href="/terms.html">Terms and Conditions</a><p style="margin-top:14px">&copy; 2026 Shahida Bu Ali. Lahore, Pakistan.</p></div></footer>
+<script>document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}};</script>
+<script>
+/* First-party visit counter. Counts the page, the referring site and the device type, with a random per-visit ID that disappears when the tab closes. No cookies and no IP address stored. Skipped for Do Not Track, local files and the owner's own browser. */
+(function(){try{
+if(location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname))return;
+if(navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+if(localStorage.getItem('noTrack')==='1')return;
+var sid=sessionStorage.getItem('sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('sid',sid)}
+var ref='';try{var u=new URL(document.referrer);if(u.hostname&&u.hostname!==location.hostname)ref=u.hostname.replace(/^www\./,'')}catch(e){}
+fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({path:location.pathname,ref:ref,sid:sid,w:innerWidth})}).catch(function(){});
+}catch(e){}})();
+</script>
+</body></html>
